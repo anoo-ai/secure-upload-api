@@ -1,0 +1,7 @@
+target/
+recordings/
+.idea/
+*.iml
+.vscode/
+.env
+uploads/

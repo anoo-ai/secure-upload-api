@@ -1,0 +1,5 @@
+# ZAP baseline rule overrides: rule id, then IGNORE, INFO, WARN or FAIL, then a note (tab separated)
+# Missing security headers fail the build instead of only warning.
+10021	FAIL	X-Content-Type-Options header missing
+10020	FAIL	Anti-clickjacking header missing
+10038	FAIL	Content Security Policy header not set

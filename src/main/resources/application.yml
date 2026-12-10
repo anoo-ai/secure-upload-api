@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: secure-upload-api
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+secureupload:
+  # Comma-separated "client:sha256-of-key". Hash a key with:  printf '%s' 'my-key' | sha256sum
+  # Empty means no one can call the API (fail closed).
+  api-keys: ${API_KEYS:}
+  storage-dir: ${UPLOAD_DIR:uploads}
+  max-file-bytes: 5242880
+  rate-limit-per-minute: 20
