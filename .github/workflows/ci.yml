@@ -65,6 +65,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  semgrep:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A second SAST engine with different rules from CodeQL. Version pinned; no account or token needed.
+      - run: pipx install semgrep==1.189.0
+      - name: Scan with Java and OWASP Top 10 rules
+        run: semgrep scan --config p/java --config p/owasp-top-ten --severity ERROR --error --metrics=off
+
+  snyk:
+    name: Dependency scan (Snyk)
+    runs-on: ubuntu-latest
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # A second opinion on dependencies next to Trivy. Skipped until a free SNYK_TOKEN secret is added.
+      - name: Snyk test (fail on high or critical)
+        if: env.SNYK_TOKEN != ''
+        run: npx --yes snyk@1.1309.1 test --severity-threshold=high
+      - name: Snyk skipped
+        if: env.SNYK_TOKEN == ''
+        run: echo "::notice::SNYK_TOKEN secret is not set, so the Snyk scan was skipped."
+
   dast:
     name: DAST (OWASP ZAP baseline)
     runs-on: ubuntu-latest

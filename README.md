@@ -17,7 +17,7 @@ File upload is one of the riskiest features a web app can have (stored XSS, path
 | `security/RateLimiter` | Per-client upload limit, `429` with `Retry-After` |
 | `security/Audit` | Who did what, with log-injection protection |
 | `web/ApiExceptionHandler` | Errors with no stack traces or paths |
-| [.github/workflows/ci.yml](.github/workflows/ci.yml) | Tests, CodeQL, Trivy, Gitleaks and OWASP ZAP, with actions pinned to commit SHAs |
+| [.github/workflows/ci.yml](.github/workflows/ci.yml) | Tests, CodeQL, Semgrep, Trivy, Snyk, Gitleaks and OWASP ZAP, with actions pinned to commit SHAs |
 
 ## Run it
 
